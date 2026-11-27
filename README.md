@@ -143,7 +143,7 @@ Stores bounding box coordinates for each cat in a stage. Includes a composite un
 
 | Field     | Type   | Attributes      | Description                                            |
 | :-------- | :----- | :-------------- | :----------------------------------------------------- |
-| `id`      | String | `@id @default`  | Target identifier (UUID / CUID)                        |
+| `id`      | String | `@id @default`  | Target identifier (UUID)                        |
 | `catType` | String | -               | Target cat type: `"Black"`, `"Brown"`, `"White"`       |
 | `minX`    | Float  | -               | Left boundary as a normalized ratio (`0.0` to `1.0`)   |
 | `maxX`    | Float  | -               | Right boundary as a normalized ratio (`0.0` to `1.0`)  |
@@ -156,7 +156,7 @@ Stores player completion records per stage. Queries will fetch the top 10 fastes
 
 | Field            | Type     | Attributes              | Description                              |
 | :--------------- | :------- | :---------------------- | :--------------------------------------- |
-| `id`             | String   | `@id @default`          | Score identifier (UUID / CUID)           |
+| `id`             | String   | `@id @default`          | Score identifier (UUID)           |
 | `playerName`     | String   | `@default("Anonymous")` | Player's display name                    |
 | `completionTime` | Float    | -                       | Time taken to find all cats (in seconds) |
 | `stageId`        | String   | `FK (Stage.id)`         | Foreign key referencing `Stage.id`       |

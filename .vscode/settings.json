@@ -28,5 +28,6 @@
     "titleBar.inactiveBackground": "#246b4c99",
     "titleBar.inactiveForeground": "#e7e7e799"
   },
-  "peacock.color": "#246b4c"
+  "peacock.color": "#246b4c",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }

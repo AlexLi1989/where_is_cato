@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DifficultyChoices {
+  Easy
+  Normal
+  Hard
+}
+
+enum CatTypes {
+  Brown
+  Black
+  White
+}
+
+model Stage {
+  id         String            @id @default(uuid())
+  title      String
+  difficulty DifficultyChoices
+  imageUrl   String
+  targets    Target[]
+  scores     Score[]
+}
+
+model Target {
+  id      String   @id @default(uuid())
+  catType CatTypes
+  minX    Float
+  minY    Float
+  maxX    Float
+  maxY    Float
+  stage   Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  stageId String
+
+  @@unique([stageId, catType])
+}
+
+model Score {
+  id             String   @id @default(uuid())
+  playerName     String   @default("Anonymous")
+  completionTime Float
+  stage          Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  stageId        String
+  createdAt      DateTime @default(now())
+}
