@@ -10,6 +10,14 @@ import stageRouter from "./src/routes/stage.route.js";
 import notFoundHandler from "./src/middlewares/notFoundHandler.js";
 import errorHandler from "./src/middlewares/errorHandler.js";
 
+const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+app.use(express.static(join(__dirname, "public")));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.set("trust proxy", 1); //for deployment
+
 //cors config
 const corsOptions = {
   origin: [process.env.VIEW_CLIENT_URL || "http://localhost:5173"].filter(
@@ -18,14 +26,6 @@ const corsOptions = {
   methods: ["GET", "POST", "PUT", "DELETE"],
 };
 app.use(cors(corsOptions));
-
-const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-app.use(express.static(join(__dirname, "public")));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.set("trust proxy", 1); //for deployment
 
 //routes
 app.use("/api/stages", stageRouter);

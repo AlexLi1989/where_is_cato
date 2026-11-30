@@ -43,6 +43,8 @@
 | Framework  | Express 5                  |
 | ORM        | Prisma 7                   |
 | Database   | PostgreSQL                 |
+| Validation      | express-validator |
+| Media Storage   | Cloudinary        |
 
 ### Front-end
 
