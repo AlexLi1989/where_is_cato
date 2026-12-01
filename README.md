@@ -172,7 +172,7 @@ Stores player completion records per stage. Queries will fetch the top 10 fastes
 
 | Method | Endpoint                    | Access | Description                                                                                 |
 | :----- | :-------------------------- | :----- | :------------------------------------------------------------------------------------------ |
-| `GET`  | `/api/stages?difficulty=`   | Public | Returns a random stage's full metadata (including targets and top scores) by difficulty.    |
+| `GET`  | `/api/stages?difficulty=`   | Public | Returns a random stage's id by difficulty.    |
 | `GET`  | `/api/stages/:stageId`      | Public | Returns a specific stage's full metadata by ID (supports page refresh).                     |
 | `POST` | `/api/stages/:stageId/scores` | Public | Submits a player's name and completion time, returning the updated top-10 leaderboard.      |
 

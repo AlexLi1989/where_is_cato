@@ -1,0 +1,55 @@
+import { Link, Outlet } from "react-router-dom";
+import logo from "../assets/where-is-cato-logo.svg";
+
+export default function Layout() {
+  return (
+    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-800">
+      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-stone-200">
+        <div className="max-w-3xl mx-auto px-4 h-16 flex justify-between items-center">
+          <Link
+            to="/"
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity duration-300 ease-in-out"
+          >
+            <img src={logo} alt="cato-logo" className="h-8 w-auto" />
+            <span className="text-xl font-bold tracking-tight text-stone-900">
+              Where is Cato
+            </span>
+          </Link>
+          <nav>
+            <ul className="flex items-center  gap-5 text-sm font-medium">
+              <li>
+                <Link
+                  to="/"
+                  className="px-4 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                >
+                  Home
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main className="flex-1 w-full mx-auto px-4 py-10">
+        <Outlet />
+      </main>
+      <footer className="border-t border-stone-200 bg-white py-6 text-center font-light text-stone-500">
+        <div className="max-w-3xl mx-auto px-4 space-y-1">
+          <p>
+            &copy; {new Date().getFullYear()} Where is Cato. All rights
+            reserved.
+          </p>
+          <p>
+            Created by{" "}
+            <a
+              href="https://github.com/AlexLi1989"
+              className="underline hover:text-stone-800"
+            >
+              Alex Li
+            </a>
+            .
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

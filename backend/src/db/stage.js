@@ -4,9 +4,8 @@ async function getStage({ difficulty }) {
   try {
     const stages = await prisma.stage.findMany({
       where: { difficulty },
-      include: {
-        targets: true,
-        scores: { orderBy: { completionTime: "asc" }, take: 10 }, //only get highest top 10 score
+      select: {
+        id: true,
       },
     });
     if (stages.length > 0) {
