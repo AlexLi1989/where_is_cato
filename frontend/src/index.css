@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    @apply bg-cato-bg text-cato-cream antialiased;
-  }
-}
 @theme {
   --color-cato-bg: #102833;
   --color-cato-card: #193846;
   --color-cato-cream: #faf3e3;
   --color-cato-sand: #efe2c4;
   --color-cato-caramel: #965a2c;
+  --color-cato-caramel-hover: #7d4820;
   --color-cato-ink: #181512;
+}
+
+@layer base {
+  body {
+    @apply bg-cato-bg text-cato-cream antialiased;
+  }
 }

@@ -143,69 +143,104 @@ export default function StagePage() {
   const visibleTargets = isSurrendered ? stage.targets : foundCats;
 
   return (
-    <section>
-      <div>
-        {/* status bar container */}
-        <div>
-          {/* correct counter */}
-          <div>
-            <ul>
-              {stage.targets.map((target) => {
-                const isFound = foundCats.some((cat) => cat.id === target.id);
-                return (
-                  <li key={target.id}>
-                    <img
-                      src={CAT_IMAGES[target.catType]}
-                      alt={target.catType}
-                      className={` ${isFound ? "opacity-100" : "opacity-50"}`}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          {/* timer */}
-          <div>
-            <p className="text-3xl font-bold mb-3">{seconds}s</p>
-          </div>
-          {/* surrender button */}
-          <div>
-            {isSurrendered ? (
-              <button
-                onClick={() => {
-                  navigate("/");
-                }}
-              >
-                Play Again
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setIsSurrendered(true);
-                }}
-              >
-                Surrender
-              </button>
-            )}
-          </div>
+    <section className="w-full space-y-4">
+      {/* Status HUD Bar */}
+      <div className="bg-cato-card border border-cato-cream/15 rounded-2xl px-4 py-3 sm:px-6 sm:py-4 shadow-lg flex flex-wrap items-center justify-between gap-4">
+        {/* Stage Title & Difficulty */}
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-lg sm:text-xl font-bold capitalize text-cato-cream">
+            {stage.title.replace("-", " ")}
+          </h1>
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cato-bg text-cato-sand border border-cato-cream/20">
+            {stage.difficulty}
+          </span>
         </div>
-        {/* main image */}
-        <div className="relative inline-block w-full select-none">
-          <img
-            ref={imgRef}
-            src={stage.imageUrl}
-            alt={stage.title}
-            onLoad={async (e) => {
-              try {
-                await e.currentTarget.decode();
-              } catch {}
-              setIsTimerRunning(true);
-            }}
-            onClick={handleImageClick}
-            className="w-full h-auto block cursor-crosshair"
-          />
 
-          {visibleTargets.map((target) => (
+        {/* Cat Target Progress */}
+        <ul className="flex items-center gap-3 sm:gap-4">
+          {stage.targets.map((target) => {
+            const isFound = foundCats.some((cat) => cat.id === target.id);
+            return (
+              <li
+                key={target.id}
+                className={`relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition-all duration-300 ${
+                  isFound
+                    ? "bg-emerald-950/50 border-emerald-400/60 shadow-sm"
+                    : "bg-cato-bg/60 border-cato-cream/10"
+                }`}
+              >
+                <img
+                  src={CAT_IMAGES[target.catType]}
+                  alt={`${target.catType} cat`}
+                  className={`w-8 h-8 sm:w-9 sm:h-9 object-contain transition-all duration-300 ${
+                    isFound ? "opacity-100 scale-105" : "opacity-40 grayscale"
+                  }`}
+                />
+                <span
+                  className={`hidden sm:inline text-xs font-semibold ${
+                    isFound ? "text-emerald-300" : "text-cato-sand/50"
+                  }`}
+                >
+                  {target.catType}
+                </span>
+                {isFound && (
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-cato-ink text-xs font-extrabold flex items-center justify-center shadow">
+                    ✓
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Timer & Surrender Action */}
+        <div className="flex items-center gap-3 sm:gap-4 ml-auto sm:ml-0">
+          <div className="px-3.5 py-1.5 rounded-xl bg-cato-bg border border-cato-cream/15">
+            <span className="text-xl sm:text-2xl font-extrabold tabular-nums text-cato-cream">
+              {seconds}s
+            </span>
+          </div>
+
+          {isSurrendered ? (
+            <button
+              onClick={() => navigate("/")}
+              className="px-4 py-2 rounded-xl bg-cato-caramel hover:bg-[#7d4820] text-cato-cream text-xs sm:text-sm font-bold shadow transition-colors cursor-pointer"
+            >
+              Play Again
+            </button>
+          ) : (
+            <button
+              onClick={() => setIsSurrendered(true)}
+              className="px-3.5 py-2 rounded-xl border border-cato-cream/25 bg-cato-bg/50 hover:bg-red-950/60 hover:border-red-400/50 hover:text-red-200 text-cato-sand/85 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Surrender
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Game Canvas */}
+      <div className="relative inline-block w-full rounded-2xl overflow-hidden border-2 border-cato-cream/20 shadow-2xl select-none bg-cato-card">
+        <img
+          ref={imgRef}
+          src={stage.imageUrl}
+          alt={stage.title}
+          onClick={handleImageClick}
+          onLoad={async (e) => {
+            try {
+              await e.currentTarget.decode();
+            } catch {
+              // Ignore if already decoded
+            }
+            setIsTimerRunning(true);
+          }}
+          className="w-full h-auto block cursor-crosshair"
+        />
+
+        {visibleTargets.map((target) => {
+          const isMissed =
+            isSurrendered && !foundCats.some((c) => c.id === target.id);
+          return (
             <div
               key={target.id}
               style={{
@@ -214,41 +249,60 @@ export default function StagePage() {
                 width: `${(target.maxX - target.minX) * 100}%`,
                 height: `${(target.maxY - target.minY) * 100}%`,
               }}
-              className={`absolute rounded-full border-4 pointer-events-none transition-all ${
-                isSurrendered && !foundCats.some((c) => c.id === target.id)
-                  ? "border-amber-400 bg-amber-400/20"
-                  : "border-emerald-400 bg-emerald-400/20"
+              className={`absolute rounded-full border-4 pointer-events-none transition-all duration-300 shadow-lg ${
+                isMissed
+                  ? "border-amber-400 bg-amber-400/25 animate-pulse"
+                  : "border-emerald-400 bg-emerald-400/25"
               }`}
             />
-          ))}
-        </div>
+          );
+        })}
       </div>
+
+      {/* Victory Modal (Warm Cream Theme) */}
       {isWon && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl border border-stone-200 space-y-4">
-            <div className="space-y-1.5">
-              <h3 className="text-lg font-bold text-stone-900">
-                Congratulations! You have won!
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cato-bg/80 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-3xl bg-cato-cream text-cato-ink p-6 sm:p-7 shadow-2xl border-2 border-cato-caramel/30 space-y-5">
+            <div className="text-center space-y-1.5">
+              <div className="text-3xl">🎉</div>
+              <h3 className="text-xl font-extrabold text-cato-ink">
+                All Cats Found!
               </h3>
+              <p className="text-sm text-cato-ink/75">
+                You spotted all three cats in{" "}
+                <span className="font-extrabold text-cato-caramel">
+                  {seconds}s
+                </span>
+                !
+              </p>
             </div>
+
             {apiErrors && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+              <div className="p-3 rounded-xl bg-red-100 border border-red-300 text-red-700 text-xs font-medium text-center">
                 {apiErrors}
               </div>
             )}
-            <div className="flex justify-end gap-3.5 pt-2">
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <label className="text-sm text-stone-600 leading-relaxed">
-                  Please enter your name:
+
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="playerName"
+                  className="block text-xs font-bold uppercase tracking-wider text-cato-ink/70"
+                >
+                  Enter Your Name for the Leaderboard
                 </label>
                 <input
                   type="text"
                   id="playerName"
                   name="playerName"
+                  placeholder="Anonymous"
                   value={playerName}
                   onChange={(e) => setPlayerName(e.target.value)}
-                  className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-base font-medium text-stone-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition"
+                  className="w-full rounded-xl border border-cato-ink/20 bg-white px-3.5 py-2.5 text-base font-semibold text-cato-ink focus:border-cato-caramel focus:outline-none focus:ring-2 focus:ring-cato-caramel/25 transition"
                 />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -260,21 +314,19 @@ export default function StagePage() {
                     });
                   }}
                   disabled={isModalLoading}
-                  className="px-4 py-2 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-50 transition cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-cato-ink/20 text-sm font-semibold text-cato-ink/75 hover:bg-cato-sand disabled:opacity-50 transition cursor-pointer"
                 >
-                  Cancel
+                  Skip
                 </button>
                 <button
                   type="submit"
                   disabled={isModalLoading}
-                  className={
-                    "px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50 transition cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white"
-                  }
+                  className="px-5 py-2.5 rounded-xl bg-cato-caramel hover:bg-[#7d4820] text-cato-cream text-sm font-bold shadow-md disabled:opacity-50 transition cursor-pointer"
                 >
-                  {isModalLoading ? "Processing..." : "Confirm"}
+                  {isModalLoading ? "Saving..." : "Submit Score"}
                 </button>
-              </form>
-            </div>
+              </div>
+            </form>
           </div>
         </div>
       )}

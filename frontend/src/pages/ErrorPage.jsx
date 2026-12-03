@@ -3,42 +3,38 @@ import { Link, useRouteError } from "react-router-dom";
 export default function ErrorPage() {
   const error = useRouteError();
   const isNotFound = !error || error?.status === 404;
-  if (isNotFound)
-    return (
-      <section className="py-16 text-center space-y-4">
-        <h1 className="text-3xl font-bold text-stone-900">
-          404 - Page Not Found
+
+  return (
+    <section className="max-w-md mx-auto my-auto text-center bg-cato-card border border-cato-cream/15 rounded-2xl p-8 shadow-xl space-y-5">
+      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-cato-bg border border-cato-cream/20 text-2xl">
+        {isNotFound ? "🐾" : "⚠️"}
+      </div>
+      <div className="space-y-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-cato-cream">
+          {isNotFound ? "404 — Trail Lost" : "Connection Interrupted"}
         </h1>
-        <p className="text-sm text-stone-500">
-          The page you are looking for does not exist.
+        <p className="text-sm text-cato-sand/80 leading-relaxed">
+          {isNotFound
+            ? "Looks like this cat wandered off! The page you're looking for doesn't exist."
+            : "We couldn't reach the server. Please check your connection and try again."}
         </p>
-        <div className="pt-2">
+      </div>
+      <div className="pt-2">
+        {isNotFound ? (
           <Link
             to="/"
-            className="inline-block px-5 py-2.5 rounded-lg bg-indigo-200 text-white text-sm font-bold hover:bg-indigo-300 transition
-          "
+            className="inline-block w-full sm:w-auto px-6 py-2.5 rounded-xl bg-cato-caramel hover:bg-cato-caramel-hover text-cato-cream text-sm font-semibold shadow-md transition-colors cursor-pointer"
           >
             Back to Home
           </Link>
-        </div>
-      </section>
-    );
-
-  return (
-    <section className="py-16 text-center space-y-4">
-      <h2 className="text-2xl font-bold text-stone-900">
-        Network connection failed
-      </h2>
-      <p className="text-sm text-stone-500">
-        Something went wrong while loading this page.
-      </p>
-      <div className="pt-2">
-        <button
-          onClick={() => window.location.reload()}
-          className="px-5 py-2.5 rounded-lg bg-indigo-200 text-white text-sm font-medium hover:bg-indigo-300 transition cursor-pointer"
-        >
-          Retry
-        </button>
+        ) : (
+          <button
+            onClick={() => window.location.reload()}
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-cato-caramel hover:bg-cato-caramel-hover text-cato-cream text-sm font-semibold shadow-md transition-colors cursor-pointer"
+          >
+            Try Again
+          </button>
+        )}
       </div>
     </section>
   );
