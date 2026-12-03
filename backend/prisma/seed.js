@@ -169,15 +169,22 @@ const stages = [
 ];
 
 async function main() {
-  await prisma.$transaction(async (tx) => {
-    await tx.stage.deleteMany();
-    for (const { targets, ...stageData } of stages) {
-      const stage = await tx.stage.create({ data: stageData });
-      await tx.target.createMany({
-        data: targets.map((target) => ({ ...target, stageId: stage.id })),
-      });
-    }
-  });
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.stage.deleteMany();
+
+      for (const { targets, ...stageData } of stages) {
+        const stage = await tx.stage.create({ data: stageData });
+        await tx.target.createMany({
+          data: targets.map((target) => ({ ...target, stageId: stage.id })),
+        });
+      }
+    },
+    {
+      maxWait: 10_000,
+      timeout: 60_000,
+    },
+  );
 
   console.log(
     `Seeded ${stages.length} stages and ${stages.length * 3} targets.`,
